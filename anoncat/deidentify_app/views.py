@@ -3,11 +3,10 @@ from django.conf import settings
 from django.http import JsonResponse
 
 from .forms import DeidentifyForm
-from medcat.cat import CAT
-from medcat.utils.ner import deid_text
+from medcat.utils.ner.deid import DeIdModel
 
 
-cat = CAT.load_model_pack(settings.DEID_MODEL) # Load a model
+deid_model = DeIdModel.load_model_pack(settings.DEID_MODEL) # Load a model
 
 # Create your views here.
 def deidentify(request):
@@ -18,7 +17,7 @@ def deidentify(request):
             redact = form.cleaned_data['redact']
             
             # Deidentify the input_text here using the MedCAT deid method
-            output_text = deid_text(cat, input_text, redact=redact)
+            output_text = deid_model.deid_text(input_text, redact=redact)
 
             # Save the form data to the DeidentifiedText model
             deidentified_text = form.save(commit=False)
