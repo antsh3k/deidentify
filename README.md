@@ -4,6 +4,16 @@
 
 # Deidentify app
 
+> [!WARNING]
+> **This repository is archived and no longer maintained.** It will not receive further updates or security fixes.
+>
+> It is a demo. Do not use it with real patient data as it stands:
+> - Django debug mode is on, the secret key is public, and any host is allowed.
+> - Submitted text is stored unredacted in the app's database, and invalid submissions are printed to the logs.
+> - De-identification can miss details, so always check the output.
+>
+> Some dependencies have known security issues that could not be fixed, because MedCAT 1.16 does not support the patched versions.
+
 The Deidentify app is a tool for redacting and replacing sensitive information in a document. It uses [MedCAT](https://github.com/CogStack/MedCAT), an advanced natural language processing tool, to identify and classify sensitive information, such as names, addresses, and medical terms.
 
 ## Example
